@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Petrofa Global Limited — Solar Energy Solutions</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sun: #F5A623;
+    --sun-deep: #E07B00;
+    --sky: #0A1628;
+    --sky-mid: #112240;
+    --sky-light: #1D3461;
+    --white: #FAFAF7;
+    --muted: #8A9BB5;
+    --green: #2ECC85;
+    --border: rgba(245,166,35,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--sky);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  h1,h2,h3,h4 { font-family: 'Syne', sans-serif; line-height: 1.15; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 5%;
+    background: rgba(10,22,40,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.25rem;
+    letter-spacing: -0.02em;
+  }
+
+  .logo span { color: var(--sun); }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+
+  .nav-cta {
+    background: var(--sun);
+    color: var(--sky) !important;
+    padding: 0.5rem 1.2rem;
+    border-radius: 4px;
+    font-weight: 600 !important;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--sun-deep) !important; color: var(--white) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 8rem 5% 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 40%, rgba(245,166,35,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 80% at 20% 80%, rgba(29,52,97,0.6) 0%, transparent 60%);
+  }
+
+  .sun-circle {
+    position: absolute;
+    top: 12%; right: 8%;
+    width: clamp(200px, 30vw, 380px);
+    height: clamp(200px, 30vw, 380px);
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #FFD166, #F5A623 50%, #C97B00 100%);
+    opacity: 0.18;
+    animation: pulse 6s ease-in-out infinite;
+  }
+
+  .sun-ring {
+    position: absolute;
+    top: calc(12% - 30px);
+    right: calc(8% - 30px);
+    width: calc(clamp(200px, 30vw, 380px) + 60px);
+    height: calc(clamp(200px, 30vw, 380px) + 60px);
+    border-radius: 50%;
+    border: 1px solid rgba(245,166,35,0.12);
+    animation: pulse 6s ease-in-out infinite 0.5s;
+  }
+
+  @keyframes pulse {
+    0%,100% { transform: scale(1); opacity: 0.18; }
+    50% { transform: scale(1.04); opacity: 0.24; }
+  }
+
+  .hero-content { position: relative; z-index: 1; max-width: 640px; }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(245,166,35,0.1);
+    border: 1px solid rgba(245,166,35,0.25);
+    color: var(--sun);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 2px;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--green);
+    border-radius: 50%;
+    animation: blink 2s infinite;
+  }
+
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  h1 {
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s ease 0.1s both;
+  }
+
+  h1 em {
+    font-style: normal;
+    color: var(--sun);
+    display: block;
+  }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+    animation: fadeUp 0.8s ease 0.2s both;
+  }
+
+  .hero-actions {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp 0.8s ease 0.3s both;
+  }
+
+  .btn-primary {
+    background: var(--sun);
+    color: var(--sky);
+    padding: 0.85rem 2rem;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 700;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.95rem;
+    letter-spacing: 0.02em;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .btn-primary:hover { background: var(--sun-deep); transform: translateY(-2px); }
+
+  .btn-ghost {
+    border: 1px solid rgba(255,255,255,0.2);
+    color: var(--white);
+    padding: 0.85rem 2rem;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: border-color 0.2s, transform 0.15s;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.5); transform: translateY(-2px); }
+
+  .hero-stats {
+    display: flex; gap: 3rem; margin-top: 4rem;
+    animation: fadeUp 0.8s ease 0.4s both;
+  }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--sun);
+    line-height: 1;
+  }
+
+  .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* MARQUEE */
+  .marquee-wrap {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 0;
+    overflow: hidden;
+    background: rgba(245,166,35,0.03);
+  }
+
+  .marquee-track {
+    display: flex; gap: 4rem;
+    animation: scroll 20s linear infinite;
+    white-space: nowrap;
+  }
+
+  .marquee-item {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+
+  .marquee-item span { color: var(--sun); margin-right: 1rem; }
+
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* SECTIONS */
+  section { padding: 6rem 5%; }
+
+  .section-tag {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--sun);
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-sub {
+    font-size: 1rem;
+    color: var(--muted);
+    max-width: 520px;
+    font-weight: 300;
+  }
+
+  /* SERVICES */
+  .services { background: var(--sky-mid); }
+
+  .services-header { margin-bottom: 3.5rem; }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .service-card {
+    background: var(--sky-mid);
+    padding: 2rem 1.75rem;
+    transition: background 0.25s;
+    position: relative;
+  }
+
+  .service-card:hover { background: var(--sky-light); }
+
+  .service-icon {
+    width: 48px; height: 48px;
+    background: rgba(245,166,35,0.1);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .service-card h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+    color: var(--white);
+  }
+
+  .service-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
+
+  /* WHY US */
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .why-list { list-style: none; margin-top: 2rem; display: flex; flex-direction: column; gap: 1.25rem; }
+
+  .why-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+  }
+
+  .why-check {
+    width: 24px; height: 24px;
+    background: rgba(46,204,133,0.12);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--green);
+    font-size: 0.75rem;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+
+  .why-text strong { display: block; font-weight: 600; margin-bottom: 2px; font-family: 'Syne', sans-serif; }
+  .why-text span { font-size: 0.875rem; color: var(--muted); }
+
+  .why-visual {
+    background: var(--sky-mid);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2.5rem;
+    text-align: center;
+  }
+
+  .rating-big {
+    font-family: 'Syne', sans-serif;
+    font-size: 5rem;
+    font-weight: 800;
+    color: var(--sun);
+    line-height: 1;
+  }
+
+  .stars { color: var(--sun); font-size: 1.5rem; margin: 0.5rem 0; }
+  .rating-label { color: var(--muted); font-size: 0.875rem; }
+
+  .why-divider {
+    width: 1px;
+    height: 40px;
+    background: var(--border);
+    margin: 1.5rem auto;
+  }
+
+  .location-text {
+    font-size: 0.875rem;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+  .location-text strong { color: var(--white); display: block; font-family: 'Syne', sans-serif; font-size: 1rem; margin-bottom: 0.4rem; }
+
+  /* PRODUCTS */
+  .products { background: var(--sky-mid); }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .product-pill {
+    background: var(--sky-light);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: border-color 0.2s, transform 0.15s;
+    cursor: default;
+  }
+
+  .product-pill:hover { border-color: rgba(245,166,35,0.4); transform: translateY(-3px); }
+
+  .product-dot {
+    width: 10px; height: 10px;
+    background: var(--sun);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* CONTACT */
+  .contact-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .contact-info { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 2rem; }
+
+  .contact-row {
+    display: flex; gap: 1rem; align-items: flex-start;
+  }
+
+  .contact-icon {
+    width: 40px; height: 40px;
+    background: rgba(245,166,35,0.1);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .contact-row strong { display: block; font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 3px; }
+  .contact-row a, .contact-row span { color: var(--white); text-decoration: none; font-size: 0.95rem; }
+  .contact-row a:hover { color: var(--sun); }
+
+  .cta-box {
+    background: linear-gradient(135deg, var(--sky-light), var(--sky-mid));
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2.5rem;
+  }
+
+  .cta-box h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .cta-box p { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.75rem; }
+
+  .whatsapp-btn {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: #25D366;
+    color: white;
+    padding: 0.85rem 1.75rem;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 700;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.9rem;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .whatsapp-btn:hover { background: #1da851; transform: translateY(-2px); }
+
+  .call-btn {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    border: 1px solid var(--border);
+    color: var(--white);
+    padding: 0.85rem 1.75rem;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    margin-left: 1rem;
+    transition: border-color 0.2s;
+  }
+  .call-btn:hover { border-color: rgba(245,166,35,0.5); }
+
+  /* FOOTER */
+  footer {
+    background: #060E1C;
+    border-top: 1px solid var(--border);
+    padding: 3rem 5% 2rem;
+  }
+
+  .footer-top {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    flex-wrap: wrap; gap: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 2rem;
+  }
+
+  .footer-brand p { color: var(--muted); font-size: 0.85rem; margin-top: 0.5rem; max-width: 280px; }
+
+  .footer-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+  .footer-links a { color: var(--muted); text-decoration: none; font-size: 0.875rem; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--sun); }
+
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+    font-size: 0.8rem; color: var(--muted);
+  }
+
+  .open-badge {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    background: rgba(46,204,133,0.1);
+    color: var(--green);
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .open-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--green);
+    border-radius: 50%;
+    animation: blink 2s infinite;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .why-grid, .contact-wrap { grid-template-columns: 1fr; }
+    .hero-stats { gap: 2rem; }
+    .stat-num { font-size: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Petrofa <span>Global</span></div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#contact" class="nav-cta">Get a Quote</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="sun-circle"></div>
+  <div class="sun-ring"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Solar Energy Solutions · Agbor, Delta State</div>
+    <h1>Power Your World <em>With the Sun.</em></h1>
+    <p class="hero-sub">Petrofa Global Limited delivers reliable solar installations, inverter systems, and energy products for homes and businesses across Nigeria.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">☀ Get a Free Quote</a>
+      <a href="#services" class="btn-ghost">Our Services →</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">4.8★</div>
+        <div class="stat-label">Google Rating</div>
+      </div>
+      <div>
+        <div class="stat-num">24/7</div>
+        <div class="stat-label">Always Open</div>
+      </div>
+      <div>
+        <div class="stat-num">100+</div>
+        <div class="stat-label">Projects Done</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="marquee-item"><span>☀</span> Solar Panel Installation</div>
+    <div class="marquee-item"><span>⚡</span> Inverter Systems</div>
+    <div class="marquee-item"><span>🔋</span> Battery Storage</div>
+    <div class="marquee-item"><span>💡</span> Solar Street Lights</div>
+    <div class="marquee-item"><span>🏠</span> Residential & Commercial</div>
+    <div class="marquee-item"><span>🛡</span> Surge Protection</div>
+    <div class="marquee-item"><span>☀</span> Solar Panel Installation</div>
+    <div class="marquee-item"><span>⚡</span> Inverter Systems</div>
+    <div class="marquee-item"><span>🔋</span> Battery Storage</div>
+    <div class="marquee-item"><span>💡</span> Solar Street Lights</div>
+    <div class="marquee-item"><span>🏠</span> Residential & Commercial</div>
+    <div class="marquee-item"><span>🛡</span> Surge Protection</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-header">
+    <div class="section-tag">What We Do</div>
+    <h2 class="section-title">Complete Solar Energy Solutions</h2>
+    <p class="section-sub">From supply to full installation — we handle everything you need to go solar.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🏗</div>
+      <h3>Solar Installation</h3>
+      <p>Professional rooftop and ground-mount solar panel installation for homes, offices, and industrial sites.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">⚡</div>
+      <h3>Inverter & Battery Systems</h3>
+      <p>Supply and installation of inverters and lithium battery storage — keep your power on 24/7.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💡</div>
+      <h3>Solar Street Lighting</h3>
+      <p>All-in-one solar street lights for roads, estates, and public spaces. No grid needed.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔌</div>
+      <h3>Electrical Wiring</h3>
+      <p>Complete building wiring and electrical infrastructure for new and existing structures.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🛡</div>
+      <h3>Surge & Voltage Protection</h3>
+      <p>SPD surge protection devices and voltage current protectors to safeguard your equipment.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔧</div>
+      <h3>Maintenance & Support</h3>
+      <p>Ongoing system maintenance, fault-finding, and after-sales support for all our installations.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="why-grid">
+    <div>
+      <div class="section-tag">Why Choose Us</div>
+      <h2 class="section-title">Trusted. Experienced. Local.</h2>
+      <p class="section-sub">We've been delivering power to homes and businesses in Delta State and beyond.</p>
+      <ul class="why-list">
+        <li class="why-item">
+          <div class="why-check">✓</div>
+          <div class="why-text">
+            <strong>Verified 4.8★ Google Rating</strong>
+            <span>20+ genuine reviews from satisfied customers across the region.</span>
+          </div>
+        </li>
+        <li class="why-item">
+          <div class="why-check">✓</div>
+          <div class="why-text">
+            <strong>Quality Products Only</strong>
+            <span>We stock and install trusted brands — Luxsun, Syinix, itel, and more.</span>
+          </div>
+        </li>
+        <li class="why-item">
+          <div class="why-check">✓</div>
+          <div class="why-text">
+            <strong>Open 24 Hours</strong>
+            <span>Available whenever you need us — call, WhatsApp, or walk in.</span>
+          </div>
+        </li>
+        <li class="why-item">
+          <div class="why-check">✓</div>
+          <div class="why-text">
+            <strong>End-to-End Service</strong>
+            <span>We handle design, supply, installation, and after-sales — one team, no stress.</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+    <div class="why-visual">
+      <div class="rating-big">4.8</div>
+      <div class="stars">★★★★★</div>
+      <div class="rating-label">Based on 20 Google Reviews</div>
+      <div class="why-divider"></div>
+      <div class="open-badge">Open 24 Hours</div>
+      <div class="why-divider"></div>
+      <div class="location-text">
+        <strong>Our Location</strong>
+        Before New Mandarin, SMC Shopping Complex<br>
+        247 Old Lagos-Asaba Rd, Boji Boji<br>
+        Agbor 321103, Delta State, Nigeria
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="section-tag">What We Stock</div>
+  <h2 class="section-title">Products We Supply</h2>
+  <p class="section-sub">We carry a wide range of solar and electrical products available in-store and for installation.</p>
+  <div class="products-grid">
+    <div class="product-pill"><div class="product-dot"></div> Solar Panels</div>
+    <div class="product-pill"><div class="product-dot"></div> Inverters</div>
+    <div class="product-pill"><div class="product-dot"></div> Lithium Batteries</div>
+    <div class="product-pill"><div class="product-dot"></div> Solar Flood Lights</div>
+    <div class="product-pill"><div class="product-dot"></div> Solar Street Lights</div>
+    <div class="product-pill"><div class="product-dot"></div> Charge Controllers</div>
+    <div class="product-pill"><div class="product-dot"></div> SPD Devices</div>
+    <div class="product-pill"><div class="product-dot"></div> Voltage Protectors</div>
+    <div class="product-pill"><div class="product-dot"></div> Wiring & Cables</div>
+    <div class="product-pill"><div class="product-dot"></div> Accessories</div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-wrap">
+    <div>
+      <div class="section-tag">Contact Us</div>
+      <h2 class="section-title">Let's Power Your Home or Business</h2>
+      <p class="section-sub">Reach out today for a free consultation and quote. We respond fast.</p>
+      <div class="contact-info">
+        <div class="contact-row">
+          <div class="contact-icon">📞</div>
+          <div>
+            <strong>Phone</strong>
+            <a href="tel:07012853680">0701 285 3680</a>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon">💬</div>
+          <div>
+            <strong>WhatsApp</strong>
+            <a href="https://wa.me/2347012853680">Chat on WhatsApp</a>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon">📍</div>
+          <div>
+            <strong>Address</strong>
+            <span>247 Old Lagos-Asaba Rd, SMC Shopping Complex, Agbor, Delta State</span>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon">⏰</div>
+          <div>
+            <strong>Hours</strong>
+            <span>Open 24 Hours, 7 Days a Week</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="cta-box">
+      <h3>Ready to Go Solar?</h3>
+      <p>Message us on WhatsApp for a fast, free quote. Tell us your location and power needs and we'll get back to you right away.</p>
+      <a href="https://wa.me/2347012853680?text=Hello%20Petrofa%20Global%2C%20I%20would%20like%20a%20free%20solar%20quote." class="whatsapp-btn">
+        💬 WhatsApp Us Now
+      </a>
+      <a href="tel:07012853680" class="call-btn">📞 Call Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo">Petrofa <span>Global</span> Limited</div>
+      <p>Reliable solar energy solutions for homes and businesses across Nigeria.</p>
+    </div>
+    <div class="footer-links">
+      <a href="#services">Services</a>
+      <a href="#products">Products</a>
+      <a href="#why">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Petrofa Global Limited. All rights reserved.</span>
+    <span class="open-badge">Open 24/7</span>
+    <span>Agbor, Delta State, Nigeria</span>
+  </div>
+</footer>
+
+</body>
+</html>
